@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Vintage Music Player</title>
+
+<style>
+
+body{
+    background:#111;
+    text-align:center;
+    margin:20px;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+#turntable{
+    width:450px;
+    max-width:95%;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(255,255,255,0.25);
+}
+
+#btn{
+    margin-top:20px;
+    font-size:28px;
+    padding:15px 45px;
+    background:#c00000;
+    color:white;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<img id="turntable"
+src="https://hosting.photobucket.com/bc02da2e-8afb-4b69-a4bf-9332cae392c5/51b5a4be-3b3f-4865-8f07-4469dada1a57.jpg"
+alt="Vintage Turntable">
+
+<br>
+
+<button id="btn" onclick="toggleMusic()">
+PLAY MUSIC
+</button>
+
+<audio id="player"></audio>
+
+<script>
+
+const playlist = [
+
+"https://files.happyfile.net/uploads/Don_t_Stop__Til_You_Get_Enough_2a02%3Aa456%3A2faa%3A0%3Aac5%3A1a%3A81fa%3A6950_happyfile.net_62a5ec5a.mp3",
+"https://files.happyfile.net/uploads/Rock_With_You_2a02%3Aa456%3A2faa%3A0%3Aac5%3A1a%3A81fa%3A6950_happyfile.net_1f1039f3.mp3",
+"https://files.happyfile.net/uploads/Workin__Day_and_Night_2a02%3Aa456%3A2faa%3A0%3Aac5%3A1a%3A81fa%3A6950_happyfile.net_77b07511.mp3",
+"https://files.happyfile.net/uploads/Off_The_Wall_2a02%3Aa456%3A2faa%3A0%3Aac5%3A1a%3A81fa%3A6950_happyfile.net_390cfc4e.mp3",
+"https://files.happyfile.net/uploads/She_s_Out_Of_My_Life_2a02%3Aa456%3A2faa%3A0%3Aac5%3A1a%3A81fa%3A6950_happyfile.net_197dac63.mp3"
+];
+
+let current = 0;
+let playing = false;
+
+const player = document.getElementById("player");
+const btn = document.getElementById("btn");
+
+function playTrack(index){
+    player.src = playlist[index];
+    player.play();
+}
+
+function toggleMusic(){
+
+    if(!playing){
+
+        if(player.src === ""){
+            playTrack(current);
+        }else{
+            player.play();
+        }
+
+        btn.innerHTML = "STOP MUSIC";
+        playing = true;
+
+    }else{
+
+        player.pause();
+        btn.innerHTML = "PLAY MUSIC";
+        playing = false;
+    }
+}
+
+player.addEventListener("ended", function(){
+
+    current++;
+
+    if(current >= playlist.length){
+        current = 0;
+    }
+
+    playTrack(current);
+
+});
+
+</script>
+
+</body>
+</html>
